@@ -1,0 +1,37 @@
+{
+  "name": "solana-nesting",
+  "productName": "Solana Nesting",
+  "version": "1.0.0",
+  "description": "Nesting de chapas, pedido de piezas y registro de cortes para el pantógrafo.",
+  "main": "main.js",
+  "author": "Solana",
+  "license": "UNLICENSED",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "dist": "node scripts/prepare.js && electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.solana.nesting",
+    "productName": "Solana Nesting",
+    "files": ["main.js", "preload.js", "app/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Solana Nesting"
+    },
+    "publish": [{ "provider": "github", "releaseType": "release" }]
+  }
+}
