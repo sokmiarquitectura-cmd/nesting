@@ -32,6 +32,6 @@
       "deleteAppDataOnUninstall": false,
       "shortcutName": "Solana Nesting"
     },
-    "publish": [{ "provider": "github", "releaseType": "release" }]
+    "publish": [{ "provider": "github", "owner": "sokmiarquitectura-cmd", "repo": "nesting", "releaseType": "release" }]
   }
 }
