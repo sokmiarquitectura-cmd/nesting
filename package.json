@@ -12,26 +12,42 @@
     "dist": "node scripts/prepare.js && electron-builder --win"
   },
   "dependencies": {
-    "electron-updater": "^6.3.9",
-    "pdf-lib": "1.17.1",
-    "pdfjs-dist": "3.11.174"
+    "electron-updater": "^6.3.9"
   },
   "devDependencies": {
     "electron": "^33.2.1",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174"
   },
   "build": {
     "appId": "com.solana.nesting",
     "productName": "Solana Nesting",
-    "files": ["main.js", "preload.js", "app/**/*"],
-    "directories": { "output": "dist" },
-    "win": { "target": "nsis" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "deleteAppDataOnUninstall": false,
       "shortcutName": "Solana Nesting"
     },
-    "publish": [{ "provider": "github", "owner": "sokmiarquitectura-cmd", "repo": "nesting", "releaseType": "release" }]
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sokmiarquitectura-cmd",
+        "repo": "nesting",
+        "releaseType": "release"
+      }
+    ],
+    "npmRebuild": false
   }
 }
